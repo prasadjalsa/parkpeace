@@ -51,7 +51,7 @@ export const messaging = typeof window !== 'undefined' ? getMessaging(app) : nul
 export async function requestFCMToken(): Promise<{ token: string } | { error: string }> {
   if (!messaging) return { error: 'Firebase Messaging not available in this browser.' }
   try {
-    const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js', { type: 'module' })
+    const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js')
     const token = await getToken(messaging, {
       vapidKey: import.meta.env.VITE_FIREBASE_VAPID_KEY,
       serviceWorkerRegistration: registration,
