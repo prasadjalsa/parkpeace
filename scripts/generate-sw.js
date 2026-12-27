@@ -30,14 +30,14 @@ const config = {
   appId: process.env.VITE_FIREBASE_APP_ID,
 }
 
-const content = `importScripts('https://www.gstatic.com/firebasejs/${firebase_version}/firebase-app-compat.js')
-importScripts('https://www.gstatic.com/firebasejs/${firebase_version}/firebase-messaging-compat.js')
+const content = `import { initializeApp } from 'https://www.gstatic.com/firebasejs/${firebase_version}/firebase-app.js'
+import { getMessaging, onBackgroundMessage } from 'https://www.gstatic.com/firebasejs/${firebase_version}/firebase-messaging-sw.js'
 
-firebase.initializeApp(${JSON.stringify(config, null, 2)})
+const app = initializeApp(${JSON.stringify(config, null, 2)})
 
-const messaging = firebase.messaging()
+const messaging = getMessaging(app)
 
-messaging.onBackgroundMessage((payload) => {
+onBackgroundMessage(messaging, (payload) => {
   const title = payload.data?.title ?? 'ParkPeace Alert'
   const body = payload.data?.body ?? ''
   const chatUrl = payload.data?.chatUrl ?? null
