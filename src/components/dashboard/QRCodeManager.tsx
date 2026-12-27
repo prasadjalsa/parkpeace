@@ -194,7 +194,7 @@ export function QRCodeManager({ userId }: Props) {
             value={url}
             size={160}
             level="M"
-            includeMargin
+            marginSize={4}
           />
         </div>
         <div className="text-center">
