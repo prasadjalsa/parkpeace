@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import { LogOut, QrCode, Clock, UserCircle, Mail, X, Megaphone, Bell, Shield } from 'lucide-react'
+import { LogOut, QrCode, Clock, UserRound, Mail, X, Megaphone, Bell, Shield } from 'lucide-react'
 import { useAuth } from '../hooks/useAuth'
 import { useProfile } from '../hooks/useProfile'
 import { supabase } from '../lib/supabase'
@@ -138,7 +138,7 @@ export function DashboardPage() {
               onClick={() => navigate('/profile')}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-50 hover:bg-primary-100 border border-primary-200 text-primary-700 text-xs font-medium transition-colors truncate max-w-[160px]"
             >
-              <UserCircle className="w-3.5 h-3.5 shrink-0" />
+              <UserRound className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">{displayName}</span>
             </button>
             <HelpButton autoOpen={openHelp} />

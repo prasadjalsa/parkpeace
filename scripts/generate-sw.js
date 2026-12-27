@@ -1,7 +1,10 @@
 // Generates public/firebase-messaging-sw.js from environment variables at build time.
 // Runs before `vite build` so the service worker is created fresh on every Vercel deploy.
 
-import { writeFileSync } from 'fs'
+import { writeFileSync, readFileSync } from 'fs'
+
+const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+const firebase_version = pkg.dependencies.firebase.replace(/[\^~]/, '')
 
 const required = [
   'VITE_FIREBASE_API_KEY',
@@ -27,8 +30,8 @@ const config = {
   appId: process.env.VITE_FIREBASE_APP_ID,
 }
 
-const content = `importScripts('https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js')
-importScripts('https://www.gstatic.com/firebasejs/10.7.0/firebase-messaging-compat.js')
+const content = `importScripts('https://www.gstatic.com/firebasejs/${firebase_version}/firebase-app-compat.js')
+importScripts('https://www.gstatic.com/firebasejs/${firebase_version}/firebase-messaging-compat.js')
 
 firebase.initializeApp(${JSON.stringify(config, null, 2)})
 
