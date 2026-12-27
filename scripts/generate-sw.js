@@ -38,8 +38,8 @@ firebase.initializeApp(${JSON.stringify(config, null, 2)})
 const messaging = firebase.messaging()
 
 messaging.onBackgroundMessage((payload) => {
-  const title = payload.data?.title ?? 'ParkPeace Alert'
-  const body = payload.data?.body ?? ''
+  const title = payload.notification?.title ?? 'ParkPeace Alert'
+  const body = payload.notification?.body ?? ''
   const chatUrl = payload.data?.chatUrl ?? null
 
   self.registration.showNotification(title, {

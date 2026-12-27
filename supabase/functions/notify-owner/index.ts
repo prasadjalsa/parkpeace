@@ -91,7 +91,8 @@ async function sendFCMPush(
       body: JSON.stringify({
         message: {
           token: fcmToken,
-          data: { title, body, ...(data ?? {}) },
+          notification: { title, body },
+          data: data ?? {},
           android: { priority: "high" },
           apns: { headers: { "apns-priority": "10" } },
         },
